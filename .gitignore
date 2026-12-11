@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Entornos virtuales y compilación
+.venv/
+.venv_build/
+build/
+dist/
+*.spec
+
+# Resultados locales
+autotest*.txt
+resultado*.txt
+*.csv
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
