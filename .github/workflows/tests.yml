@@ -1,8 +1,12 @@
 name: tests
 
-on:
+'on':
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   pytest:
@@ -11,10 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Dependencias del sistema (Tk y pantalla virtual)
-        run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
-      - name: Dependencias de Python
-        run: python -m pip install --only-binary=:all: -r requirements-ci.txt
-      - name: Pruebas
-        run: xvfb-run -a python -m pytest -q
+          python-version: '3.12'
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb xauth
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-ci.txt
+      - name: Run tests
+        run: |
+          xvfb-run -a python -m pytest -q
